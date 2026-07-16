@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShipOps Analytics – Smart Maritime Platform</title>
+    
+    <!-- Google Fonts & Tailwind-like CSS resets -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome Free Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Leaflet Map CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Custom styling -->
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+    <!-- ==================== PUBLIC HOME / LANDING VIEW ==================== -->
+    <div id="home-view" class="home-wrapper">
+        <!-- Landing Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-dark py-3 px-4 shadow-sm" style="background-color: #0a192f; border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+            <div class="container-fluid">
+                <a class="navbar-brand fw-bold fs-4" href="#">
+                    <i class="fa-solid fa-anchor me-2 text-info"></i>ShipOps <span class="text-info">Analytics</span>
+                </a>
+                <div>
+                    <button class="btn btn-outline-info px-4 py-2 fw-semibold btn-sm" id="btn-enter-terminal-nav">Access Control Terminal</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <div class="landing-hero py-5 text-center text-white d-flex align-items-center justify-content-center" style="min-height: 80vh; background: radial-gradient(circle at center, #1b263b 0%, #0a192f 100%); position: relative; overflow: hidden;">
+            <div class="position-absolute opacity-10" style="font-size: 300px; bottom: -50px; right: -50px; transform: rotate(-15deg); color: #ffffff; pointer-events: none; opacity: 0.05;">
+                <i class="fa-solid fa-ship"></i>
+            </div>
+            
+            <div class="container py-5 fade-in-up">
+                <span class="badge bg-info px-3 py-2 text-uppercase mb-3 fw-bold" style="font-size: 0.8rem; letter-spacing: 2px;">Smart Maritime & Logistics Platform</span>
+                <h1 class="display-3 fw-bold text-white mb-3" style="letter-spacing: -1px; font-weight: 800;">Next-Gen Maritime Analytics</h1>
+                <p class="lead mx-auto mb-5" style="max-width: 650px; font-size: 1.15rem; color: #a5b4fc; opacity: 0.9;">
+                    ShipOps Analytics combines real-time vessel tracking, automated logistics documentation, and AI-powered voyage delay estimators into a single production-ready dashboard.
+                </p>
+                
+                <!-- Quick tracking Lookup bar -->
+                <div class="card p-3 mb-5 mx-auto border-0 shadow-lg" style="max-width: 600px; background-color: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2) !important;">
+                    <form id="landing-track-form">
+                        <div class="row g-2">
+                            <div class="col-sm-8">
+                                <input type="text" id="landing-track-input" class="form-control form-control-lg border-0 shadow-none px-3" placeholder="Enter Shipment ID, Container, or Booking No..." style="background-color: rgba(255, 255, 255, 0.9);" required>
+                            </div>
+                            <div class="col-sm-4">
+                                <button type="submit" class="btn btn-info btn-lg w-100 fw-bold fs-6 py-2 text-white"><i class="fa-solid fa-location-crosshairs me-2"></i>Quick Track</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="d-flex justify-content-center gap-3">
+                    <button class="btn btn-info btn-lg px-5 py-3 fw-bold text-white shadow-sm" id="btn-enter-terminal"><i class="fa-solid fa-circle-play me-2"></i>Enter Control Platform</button>
+                    <a href="#features-anchor" class="btn btn-outline-light btn-lg px-5 py-3 fw-semibold">Learn More</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Highlights Section -->
+        <div class="py-5 text-dark" id="features-anchor" style="background-color: #f8fafc;">
+            <div class="container py-4">
+                <div class="text-center mb-5">
+                    <h2 class="fw-bold mb-2">Integrated Maritime Solutions</h2>
+                    <p class="text-secondary">Designed for Admins & Operations Executives</p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="card p-4 h-100 text-center border-0 shadow-sm">
+                            <div class="fs-1 text-primary mb-3"><i class="fa-solid fa-location-dot"></i></div>
+                            <h5 class="fw-bold mb-2">Live Leaflet Tracking</h5>
+                            <p class="text-secondary small mb-0">Track container voyages on an interactive map. Interpolates ship coordinates dynamically between UN/LOCODE load and discharge ports.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card p-4 h-100 text-center border-0 shadow-sm">
+                            <div class="fs-1 text-success mb-3"><i class="fa-solid fa-brain"></i></div>
+                            <h5 class="fw-bold mb-2">AI Delay Predictors</h5>
+                            <p class="text-secondary small mb-0">Assess voyage delay probability using Random Forest and Logistic Regression models. Recommends speed changes and routing advisories.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card p-4 h-100 text-center border-0 shadow-sm">
+                            <div class="fs-1 text-danger mb-3"><i class="fa-solid fa-file-pdf"></i></div>
+                            <h5 class="fw-bold mb-2">ReportLab PDF Generators</h5>
+                            <p class="text-secondary small mb-0">Instantly generate and download shipping invoices (18% GST), Bills of Lading, and Delivery Orders, alongside custom Excel spreadsheets.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="py-4 text-center border-top border-secondary border-opacity-25" style="background-color: #0b0f19; color: #94a3b8;">
+            <div class="container small">
+                &copy; 2026 ShipOps Analytics Logistics Inc. All rights reserved. Deployed via Python FastAPI & PostgreSQL.
+            </div>
+        </footer>
+    </div>
+
+    <!-- ==================== AUTH VIEW LAYOUT ==================== -->
+    <div id="auth-view" class="auth-wrapper d-none">
+        <!-- Login Card -->
+        <div id="login-card" class="auth-card fade-in-up">
+            <div class="text-center mb-4">
+                <i class="fa-solid fa-anchor text-primary fs-1 mb-2"></i>
+                <h4 class="fw-bold mb-1">ShipOps Analytics</h4>
+                <p class="text-secondary small">Smart Maritime Operations & Logistics</p>
+            </div>
+            
+            <form id="login-form">
+                <div class="mb-3">
+                    <label class="form-label small fw-bold">Username</label>
+                    <input type="text" id="login-username" class="form-control" placeholder="e.g. admin or executive" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-bold">Password</label>
+                    <input type="password" id="login-password" class="form-control" placeholder="Enter password (e.g. admin123)" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 py-2 fw-bold">Sign In</button>
+            </form>
+            
+            <div class="text-center mt-3 small">
+                <a href="#" onclick="showToast('Password reset link has been dispatched to admin.', 'info')">Forgot Password?</a>
+            </div>
+            <div class="text-center mt-4 border-top pt-3">
+                <span class="text-secondary small">New team member?</span>
+                <a href="#" class="small fw-bold ms-1" onclick="toggleAuthCard('register')">Create Account</a>
+            </div>
+            <div class="text-center mt-3">
+                <a href="#" class="btn btn-outline-secondary w-100 py-2 fw-semibold btn-sm" id="btn-login-back-home"><i class="fa-solid fa-house me-2"></i>Back to Home</a>
+            </div>
+        </div>
+
+        <!-- Register Card -->
+        <div id="register-card" class="auth-card d-none fade-in-up">
+            <div class="text-center mb-4">
+                <i class="fa-solid fa-anchor text-primary fs-1 mb-2"></i>
+                <h4 class="fw-bold mb-1">Register Account</h4>
+                <p class="text-secondary small">Create Operator Profile</p>
+            </div>
+            
+            <form id="register-form">
+                <div class="mb-3">
+                    <label class="form-label small fw-bold">Username</label>
+                    <input type="text" id="reg-username" class="form-control" placeholder="Choose username" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-bold">Email Address</label>
+                    <input type="email" id="reg-email" class="form-control" placeholder="name@company.com" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-bold">Password</label>
+                    <input type="password" id="reg-password" class="form-control" placeholder="Set password" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-bold">Operational Role</label>
+                    <select id="reg-role" class="form-select">
+                        <option value="Operations Executive">Operations Executive</option>
+                        <option value="Admin">Admin</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 py-2 fw-bold">Register</button>
+            </form>
+            
+            <div class="text-center mt-4 border-top pt-3">
+                <span class="text-secondary small">Already registered?</span>
+                <a href="#" class="small fw-bold ms-1" onclick="toggleAuthCard('login')">Sign In</a>
+            </div>
+            <div class="text-center mt-3">
+                <a href="#" class="btn btn-outline-secondary w-100 py-2 fw-semibold btn-sm" id="btn-register-back-home"><i class="fa-solid fa-house me-2"></i>Back to Home</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN APPLICATION LAYOUT ==================== -->
+    <div id="app-view" class="d-none">
+        
+        <!-- Sidebar Navigation -->
+        <div class="sidebar d-flex flex-column justify-content-between">
+            <div>
+                <div class="brand">
+                    <i class="fa-solid fa-ferry me-2"></i>ShipOps <span>Analytics</span>
+                </div>
+                <div class="nav flex-column mt-3">
+                    <a class="nav-link active" href="#dashboard"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
+                    <a class="nav-link" href="#shipments"><i class="fa-solid fa-ship"></i> Shipments</a>
+                    <a class="nav-link" href="#containers"><i class="fa-solid fa-box"></i> Containers</a>
+                    <a class="nav-link" href="#customers"><i class="fa-solid fa-users"></i> Customers</a>
+                    <a class="nav-link" href="#ports"><i class="fa-solid fa-anchor"></i> Ports</a>
+                    <a class="nav-link" href="#tracking"><i class="fa-solid fa-location-dot"></i> Tracking Map</a>
+                    <a class="nav-link" href="#ai"><i class="fa-solid fa-brain"></i> AI Predictor</a>
+                    <a class="nav-link admin-only" href="#audit"><i class="fa-solid fa-clock-rotate-left"></i> Audit Logs</a>
+                </div>
+            </div>
+            <div class="pb-3 border-top border-secondary border-opacity-25 pt-2">
+                <a class="nav-link text-info" href="#" id="btn-back-home"><i class="fa-solid fa-house"></i> Back to Home</a>
+                <a class="nav-link text-danger border-0" href="#" onclick="handleLogout()"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</a>
+            </div>
+        </div>
+
+        <!-- Main Wrapper -->
+        <div class="main-wrapper">
+            
+            <!-- Top Navbar Header -->
+            <div class="top-navbar">
+                <div class="d-flex align-items-center gap-3">
+                    <form id="top-global-search" class="d-none d-md-flex align-items-center">
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-0"><i class="fa-solid fa-magnifying-glass text-secondary"></i></span>
+                            <input type="text" id="global-search-input" class="form-control bg-light border-0" placeholder="Global Search (ID, Booking, Container, Customer)..." style="width: 320px;">
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="d-flex align-items-center gap-4">
+                    <!-- Theme Toggle -->
+                    <button class="btn-toggle-theme" onclick="toggleTheme()"><i class="fa-solid fa-moon"></i></button>
+                    
+                    <!-- Notification Bell -->
+                    <div class="dropdown">
+                        <div class="notification-bell" data-bs-toggle="dropdown">
+                            <i class="fa-regular fa-bell fs-5 text-secondary"></i>
+                            <span id="notif-badge" class="notification-badge">0</span>
+                        </div>
+                        <ul class="dropdown-menu dropdown-menu-end dropdown-notifications p-3 shadow border-0" id="notification-dropdown">
+                            <h6 class="fw-bold mb-3 border-bottom pb-2">Operations Alert Center</h6>
+                            <div id="notification-feed">
+                                <!-- Alerts automatically inserted -->
+                            </div>
+                        </ul>
+                    </div>
+                    
+                    <!-- Profile Details -->
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="text-end">
+                            <div class="fw-bold small" id="nav-username">Admin</div>
+                            <div class="text-secondary" style="font-size: 0.75rem;" id="nav-role">Operations Executive</div>
+                        </div>
+                        <i class="fa-solid fa-circle-user fs-3 text-primary"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Content Body Panels -->
+            <div class="content-body">
+
+                <!-- 1. DASHBOARD VIEW PANEL -->
+                <div id="dashboard-view-panel" class="tab-content-panel active fade-in-up">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h4 class="fw-bold mb-0">Maritime Operations Dashboard</h4>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-outline-primary btn-sm" onclick="downloadPDF('/reports/export-excel?report_type=revenue', 'RevenueReport.xlsx')"><i class="fa-solid fa-file-excel me-2"></i>Revenue Report</button>
+                            <button class="btn btn-outline-danger btn-sm" onclick="downloadPDF('/reports/export-excel?report_type=delayed', 'DelayedReport.xlsx')"><i class="fa-solid fa-file-excel me-2"></i>Delayed Report</button>
+                        </div>
+                    </div>
+
+                    <!-- KPI Statistics Row -->
+                    <div class="row mb-4">
+                        <div class="col-md-3 mb-3">
+                            <div class="card p-3 kpi-card kpi-total h-100">
+                                <span class="text-secondary small fw-bold text-uppercase">Total Shipments</span>
+                                <h3 class="kpi-value" id="kpi-total-val">0</h3>
+                                <div class="text-secondary small mt-2">Historical Voyagers Logged</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="card p-3 kpi-card kpi-active h-100">
+                                <span class="text-secondary small fw-bold text-uppercase">Active Shipments</span>
+                                <h3 class="kpi-value" id="kpi-active-val">0</h3>
+                                <div class="text-secondary small mt-2">Active Cargo in Transit</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="card p-3 kpi-card kpi-delivered h-100">
+                                <span class="text-secondary small fw-bold text-uppercase">Delivered</span>
+                                <h3 class="kpi-value" id="kpi-delivered-val">0</h3>
+                                <div class="text-secondary small mt-2">Cargo Successfully Discharged</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="card p-3 kpi-card kpi-delayed h-100">
+                                <span class="text-secondary small fw-bold text-uppercase">Delayed</span>
+                                <h3 class="kpi-value text-danger" id="kpi-delayed-val">0</h3>
+                                <div class="text-secondary small mt-2">Shipments flagged off-schedule</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-3 mb-3">
+                            <div class="card p-3 kpi-card kpi-revenue h-100">
+                                <span class="text-secondary small fw-bold text-uppercase">Total Freight Revenue</span>
+                                <h3 class="kpi-value text-success" id="kpi-revenue-val">$0.00</h3>
+                                <div class="text-secondary small mt-2">Delivered & Transit Freight</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="card p-3 kpi-card h-100">
+                                <span class="text-secondary small fw-bold text-uppercase">Containers Stock</span>
+                                <h4 class="fw-bold mb-1"><span id="kpi-available-val">0</span> / <span id="kpi-containers-val">0</span></h4>
+                                <div class="text-secondary small">Available / Total Fleet Size</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="card p-3 kpi-card h-100">
+                                <span class="text-secondary small fw-bold text-uppercase">Active Customers</span>
+                                <h3 class="kpi-value" id="kpi-customers-val">0</h3>
+                                <div class="text-secondary small mt-2">Logged in Billing Database</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="card p-3 kpi-card h-100">
+                                <span class="text-secondary small fw-bold text-uppercase">Delivered On-Time</span>
+                                <h3 class="kpi-value" id="kpi-success-rate">0%</h3>
+                                <div class="text-secondary small mt-2">Delivery Success Rate</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Extra Analytical Ratios -->
+                    <div class="row mb-4">
+                        <div class="col-md-4 mb-3">
+                            <div class="card p-3 h-100 text-center">
+                                <span class="text-secondary small fw-bold text-uppercase d-block mb-1">Voyage Delay Ratio</span>
+                                <h4 class="fw-bold text-danger mb-0" id="kpi-delay-rate">0%</h4>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="card p-3 h-100 text-center">
+                                <span class="text-secondary small fw-bold text-uppercase d-block mb-1">Container Fleet Utilization</span>
+                                <h4 class="fw-bold text-primary mb-0" id="kpi-utilization">0%</h4>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="card p-3 h-100 text-center">
+                                <span class="text-secondary small fw-bold text-uppercase d-block mb-1">Avg Transit Time</span>
+                                <h4 class="fw-bold text-success mb-0" id="kpi-avg-time">0 days</h4>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Grid -->
+                    <div class="row">
+                        <div class="col-md-8 mb-4">
+                            <div class="card p-3 h-100">
+                                <h6 class="fw-bold mb-3">Monthly Shipment Trend</h6>
+                                <div style="height: 300px;"><canvas id="chart-monthly-trend"></canvas></div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="card p-3 h-100">
+                                <h6 class="fw-bold mb-3">Shipment Status Distribution</h6>
+                                <div style="height: 300px;"><canvas id="chart-status-dist"></canvas></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="card p-3 h-100">
+                                <h6 class="fw-bold mb-3">Revenue Trend (USD)</h6>
+                                <div style="height: 250px;"><canvas id="chart-revenue-trend"></canvas></div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card p-3 h-100">
+                                <h6 class="fw-bold mb-3">Port Congestion & Traffic (Origin Ports)</h6>
+                                <div style="height: 250px;"><canvas id="chart-port-wise"></canvas></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4 mb-4">
+                            <div class="card p-3 h-100">
+                                <h6 class="fw-bold mb-3">Top Customers (Shipments Volume)</h6>
+                                <div style="height: 250px;"><canvas id="chart-customer-wise"></canvas></div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="card p-3 h-100">
+                                <h6 class="fw-bold mb-3">Delay Factors Breakdown (Radar Analysis)</h6>
+                                <div style="height: 250px;"><canvas id="chart-delay-reasons"></canvas></div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="card p-3 h-100">
+                                <h6 class="fw-bold mb-3">Weekly Shipment Volume (Last 8 Weeks)</h6>
+                                <div style="height: 250px;"><canvas id="chart-weekly-trend"></canvas></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. SHIPMENTS VIEW PANEL -->
+                <div id="shipments-view-panel" class="tab-content-panel fade-in-up">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h4 class="fw-bold mb-0">Shipments & Voyage Booking</h4>
+                        <button class="btn btn-primary" onclick="openAddShipmentModal()"><i class="fa-solid fa-circle-plus me-2"></i>Book Shipment</button>
+                    </div>
+
+                    <!-- Search and Filters Bar -->
+                    <div class="card p-3 mb-4">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label small fw-bold">Global Search</label>
+                                <input type="text" id="ship-search-input" class="form-control" placeholder="Search by customer, shipment ID, booking...">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label small fw-bold">Status Filter</label>
+                                <select id="ship-status-filter" class="form-select">
+                                    <option value="">-- All Statuses --</option>
+                                    <option value="Booked">Booked</option>
+                                    <option value="In Transit">In Transit</option>
+                                    <option value="At Port">At Port</option>
+                                    <option value="Customs Clearance">Customs Clearance</option>
+                                    <option value="Delivered">Delivered</option>
+                                    <option value="Delayed">Delayed</option>
+                                    <option value="Cancelled">Cancelled</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3 d-flex align-items-end">
+                                <button class="btn btn-outline-secondary w-100" onclick="downloadPDF('/reports/export-excel?report_type=general', 'GeneralShipmentsReport.xlsx')"><i class="fa-solid fa-file-excel me-2"></i>Export Current List</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Shipments Table -->
+                    <div class="card table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Shipment ID</th>
+                                    <th>Booking Ref</th>
+                                    <th>Customer Name</th>
+                                    <th>Lanes</th>
+                                    <th>Vessel Name</th>
+                                    <th>Voyage Status</th>
+                                    <th>Freight Charges</th>
+                                    <th>Operations</th>
+                                </tr>
+                            </thead>
+                            <tbody id="shipments-table-body">
+                                <!-- Loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 3. CONTAINERS VIEW PANEL -->
+                <div id="containers-view-panel" class="tab-content-panel fade-in-up">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h4 class="fw-bold mb-0">Container Fleet Management</h4>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-outline-primary" onclick="openAddContainerModal()"><i class="fa-solid fa-plus me-2"></i>Add Container</button>
+                            <button class="btn btn-outline-success" onclick="document.getElementById('excel-upload-form').classList.toggle('d-none')"><i class="fa-solid fa-file-import me-2"></i>Excel Bulk Import</button>
+                        </div>
+                    </div>
+
+                    <!-- Excel Upload section (Hidden by default) -->
+                    <div class="card p-3 mb-4 d-none" id="excel-upload-form">
+                        <h6 class="fw-bold mb-3">Bulk Container Release Upload</h6>
+                        <form onsubmit="handleBulkUploadContainers(event)">
+                            <div class="row g-3 align-items-center">
+                                <div class="col-md-6">
+                                    <input type="file" id="containers-file-input" class="form-control" accept=".xlsx, .xls, .csv" required>
+                                </div>
+                                <div class="col-md-3">
+                                    <button type="submit" class="btn btn-success w-100"><i class="fa-solid fa-upload me-2"></i>Process Upload</button>
+                                </div>
+                                <div class="col-md-3">
+                                    <a href="#" class="btn btn-link small text-decoration-none" onclick="showToast('Excel headers must match: Container Number, Container Type, Capacity, Current Location', 'info')"><i class="fa-solid fa-info-circle me-1"></i>Header Info</a>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Search Bar -->
+                    <div class="card p-3 mb-4">
+                        <div class="row align-items-center">
+                            <div class="col-md-6">
+                                <input type="text" id="cont-search-input" class="form-control" placeholder="Search containers by ID number or ISO code (e.g. 40RF)...">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Containers Table -->
+                    <div class="card table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Container Number</th>
+                                    <th>ISO Type</th>
+                                    <th>Capacity Limit</th>
+                                    <th>Current Location</th>
+                                    <th>Status</th>
+                                    <th>Assigned Shipment</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="containers-table-body">
+                                <!-- Loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 4. CUSTOMERS VIEW PANEL -->
+                <div id="customers-view-panel" class="tab-content-panel fade-in-up">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h4 class="fw-bold mb-0">Customer Invoicing Accounts</h4>
+                        <button class="btn btn-primary admin-only" onclick="openAddCustomerModal()"><i class="fa-solid fa-user-plus me-2"></i>Add Customer Account</button>
+                    </div>
+
+                    <!-- Search and filters -->
+                    <div class="card p-3 mb-4">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <input type="text" id="cust-search-input" class="form-control" placeholder="Search customer accounts by company name, contact, email...">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Customers Table -->
+                    <div class="card table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Account ID</th>
+                                    <th>Company Name</th>
+                                    <th>Contact Representative</th>
+                                    <th>Email ID</th>
+                                    <th>Phone Number</th>
+                                    <th>Tax GSTIN</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customers-table-body">
+                                <!-- Loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 5. PORTS VIEW PANEL -->
+                <div id="ports-view-panel" class="tab-content-panel fade-in-up">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h4 class="fw-bold mb-0">UN/LOCODE Registered Ports</h4>
+                    </div>
+
+                    <!-- Ports Table -->
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="card table-responsive">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>LOCODE</th>
+                                            <th>Port Name</th>
+                                            <th>Country Location</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="ports-table-body">
+                                        <!-- Loaded dynamically -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. TRACKING VIEW PANEL -->
+                <div id="tracking-view-panel" class="tab-content-panel fade-in-up">
+                    <h4 class="fw-bold mb-4">Real-time Voyage Shipment Tracking</h4>
+                    
+                    <!-- Search Input -->
+                    <div class="card p-4 mb-4 shadow-sm border-0">
+                        <form onsubmit="event.preventDefault(); handleTrackShipment(document.getElementById('tracking-query-input').value);">
+                            <div class="row g-3">
+                                <div class="col-md-8">
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-white border-end-0"><i class="fa-solid fa-magnifying-glass text-secondary"></i></span>
+                                        <input type="text" id="tracking-query-input" class="form-control border-start-0" placeholder="Enter Shipment ID (e.g. SH-10001), Booking Reference, or Container Number..." required>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <button type="submit" class="btn btn-primary w-100 fw-bold py-2"><i class="fa-solid fa-location-crosshairs me-2"></i>Track Shipment</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Spinner Loader -->
+                    <div id="tracking-spinner" class="text-center my-5 d-none">
+                        <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                        <p class="mt-2 text-secondary">Loading vessel coordinates and routing paths...</p>
+                    </div>
+
+                    <!-- Tracking Results view -->
+                    <div id="tracking-results-panel" class="d-none">
+                        <div class="row mb-4">
+                            <!-- Left: Map -->
+                            <div class="col-lg-8 mb-4 mb-lg-0">
+                                <div class="card p-2">
+                                    <div id="leaflet-map"></div>
+                                    <div class="d-flex justify-content-center align-items-center gap-4 py-2 border-top bg-light rounded-bottom flex-wrap text-dark" id="map-legend-bar" style="font-size: 0.85rem;">
+                                        <div class="d-flex align-items-center gap-2 fw-semibold">
+                                            <span style="display:inline-block; width:12px; height:12px; border-radius:50%; background-color:#10b981; border:2px solid white; box-shadow:0 1px 3px rgba(0,0,0,0.3)"></span>
+                                            <span>Origin Port (Port of Loading)</span>
+                                        </div>
+                                        <div class="d-flex align-items-center gap-2 fw-semibold">
+                                            <span style="display:inline-block; width:12px; height:12px; border-radius:50%; background-color:#ef4444; border:2px solid white; box-shadow:0 1px 3px rgba(0,0,0,0.3)"></span>
+                                            <span>Destination Port (Port of Discharge)</span>
+                                        </div>
+                                        <div class="d-flex align-items-center gap-2 fw-semibold">
+                                            <span style="display:inline-block; width:22px; height:22px; border-radius:50%; background-color:#00b4d8; border:1px solid white; box-shadow:0 1px 3px rgba(0,0,0,0.3); display:flex; align-items:center; justify-content:center"><i class="fa-solid fa-ship text-white" style="font-size:10px"></i></span>
+                                            <span>Current Vessel Location</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Right: Stats Panel -->
+                            <div class="col-lg-4">
+                                <div class="card p-4 h-100">
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <h5 class="fw-bold mb-0 text-primary" id="track-shipment-id">SH-XXXXX</h5>
+                                        <span class="badge bg-primary text-uppercase px-3 py-2" id="track-status">Booked</span>
+                                    </div>
+                                    <span class="badge bg-danger d-none mb-3" id="track-delay-badge">DELAYED</span>
+                                    
+                                    <hr class="my-3">
+                                    
+                                    <div class="mb-3">
+                                        <span class="text-secondary small fw-bold">Booking Number</span>
+                                        <p class="fw-bold mb-0" id="track-booking-no">BKN0000000</p>
+                                    </div>
+                                    <div class="mb-3">
+                                        <span class="text-secondary small fw-bold">Assigned Container</span>
+                                        <p class="fw-bold mb-0" id="track-container-no">TBA</p>
+                                    </div>
+                                    <div class="mb-3">
+                                        <span class="text-secondary small fw-bold">Assigned Vessel / Ocean Carrier</span>
+                                        <p class="fw-bold mb-0" id="track-vessel-name">TBA</p>
+                                    </div>
+                                    <div class="mb-3">
+                                        <span class="text-secondary small fw-bold">Estimated Departure (ETD)</span>
+                                        <p class="fw-bold mb-0" id="track-etd">N/A</p>
+                                    </div>
+                                    <div class="mb-3">
+                                        <span class="text-secondary small fw-bold">Estimated Discharge (ETA)</span>
+                                        <p class="fw-bold mb-0" id="track-eta">N/A</p>
+                                    </div>
+                                    
+                                    <hr class="my-3">
+                                    
+                                    <!-- Progress bar -->
+                                    <div class="mb-4">
+                                        <span class="text-secondary small fw-bold d-block mb-1">Ocean Voyage Transit Progress</span>
+                                        <div class="progress" style="height: 20px;">
+                                            <div class="progress-bar progress-bar-striped progress-bar-animated bg-success" id="track-progress-bar" role="progressbar" style="width: 0%;">0%</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- QR Code box -->
+                                    <div class="text-center mt-3 pt-3 border-top">
+                                        <span class="text-secondary small fw-bold d-block mb-2">Scan QR to Track on Mobile</span>
+                                        <div class="qr-container">
+                                            <img id="tracking-qr-img" src="" alt="Tracking QR Code" style="width:120px; height:120px;">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Timeline Row -->
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="card p-4">
+                                    <h5 class="fw-bold mb-4">Voyage Timeline Status Updates</h5>
+                                    <ul class="timeline" id="tracking-timeline">
+                                        <!-- Timeline events filled dynamically -->
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 7. AI VIEW PANEL -->
+                <div id="ai-view-panel" class="tab-content-panel fade-in-up">
+                    <h4 class="fw-bold mb-4">AI Predictive Shipment Delay Analysis</h4>
+                    
+                    <div class="row">
+                        <!-- Left: Prediction Form -->
+                        <div class="col-lg-5 mb-4 mb-lg-0">
+                            <div class="card p-4">
+                                <h5 class="fw-bold mb-4">Simulate Voyage Parameters</h5>
+                                <form id="ai-predictor-form" onsubmit="handlePredictDelay(event)">
+                                    <div class="mb-3">
+                                        <label class="form-label small fw-bold">Weather Condition</label>
+                                        <select id="ai-weather" class="form-select" required>
+                                            <option value="Sunny">Sunny (Standard Sea Condition)</option>
+                                            <option value="Rainy">Rainy (Mild Sea Turbulence)</option>
+                                            <option value="Foggy">Foggy (Reduced Visibility)</option>
+                                            <option value="Stormy">Stormy (Severe Ocean Storm)</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label small fw-bold">Distance (Nautical Miles)</label>
+                                        <input type="number" id="ai-distance" class="form-control" min="50" max="25000" value="4500" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label small fw-bold">Cargo Category</label>
+                                        <select id="ai-cargo" class="form-select" required>
+                                            <option value="General">General Dry Cargo</option>
+                                            <option value="Liquid">Liquid / Chemical Tankers</option>
+                                            <option value="Reefer">Reefer Container (Perishables)</option>
+                                            <option value="Hazardous">Hazardous / Dangerous Cargo</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label small fw-bold">Port Congestion Status</label>
+                                        <select id="ai-congestion" class="form-select" required>
+                                            <option value="Low">Low Congestion (Normal Gate-in/Gate-out)</option>
+                                            <option value="Medium">Medium Congestion (Slight delays at berthing)</option>
+                                            <option value="High">High Congestion (Severe berthing queues)</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label small fw-bold">Vessel Speed (Knots)</label>
+                                        <input type="number" id="ai-speed" class="form-control" min="5" max="35" value="18" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label small fw-bold">Vessel Historical Delay Mean (Hours)</label>
+                                        <input type="number" id="ai-hist-delay" class="form-control" min="0" max="120" value="8" required>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary w-100 py-2 fw-bold"><i class="fa-solid fa-wand-magic-sparkles me-2"></i>Run Delay Predictor Models</button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Right: Comparison Metrics -->
+                        <div class="col-lg-7">
+                            <div class="card p-4 h-100">
+                                <h5 class="fw-bold mb-3">Model Accuracy Comparison</h5>
+                                <p class="text-secondary small">Comparison metrics of validation tests (Accuracy, Precision, Recall) for the three deployed machine learning algorithms trained on historical logs.</p>
+                                <div style="height: 320px;">
+                                    <canvas id="chart-ai-metrics"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Predict Results display -->
+                    <div id="ai-spinner" class="text-center my-5 d-none">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Predicting...</span>
+                        </div>
+                        <p class="mt-2 text-secondary">Computing probability matrix from sklearn estimators...</p>
+                    </div>
+
+                    <div id="ai-results-panel" class="mt-4 d-none">
+                        <h5 class="fw-bold mb-4">Algorithm Delay Probability Comparatives</h5>
+                        <div class="row" id="ai-predictions-container">
+                            <!-- Algorithm prediction panels filled dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 8. AUDIT LOGS VIEW PANEL -->
+                <div id="audit-view-panel" class="tab-content-panel fade-in-up">
+                    <h4 class="fw-bold mb-4">System Operational Audit Log</h4>
+                    <p class="text-secondary small">Real-time log of security sessions, database edits, user logins, and administrative actions.</p>
+                    
+                    <div class="card table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Timestamp</th>
+                                    <th>Operator</th>
+                                    <th>Module</th>
+                                    <th>Action Actioned</th>
+                                    <th>Activity Details</th>
+                                </tr>
+                            </thead>
+                            <tbody id="audit-table-body">
+                                <!-- Loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODALS LAYOUTS ==================== -->
+    
+    <!-- 1. Customer Modal -->
+    <div class="modal fade" id="customer-modal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="customer-form-title">Add Customer</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="customer-id-input">
+                    <form id="customer-form">
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Company Name</label>
+                            <input type="text" id="cust-company-name" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Contact Person</label>
+                            <input type="text" id="cust-contact-person" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Email Address</label>
+                            <input type="email" id="cust-email" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Phone Number</label>
+                            <input type="text" id="cust-phone" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">GST Number</label>
+                            <input type="text" id="cust-gst" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Registered Office Address</label>
+                            <textarea id="cust-address" class="form-control" rows="3" required></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" onclick="submitCustomerForm()">Save Account</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Container Modal -->
+    <div class="modal fade" id="container-modal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Register Container</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="container-form">
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Container Number</label>
+                            <input type="text" id="cont-number" class="form-control" placeholder="BIC Format (e.g. MSCU1234567)" maxlength="11" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">ISO Container Type</label>
+                            <select id="cont-type" class="form-select">
+                                <option value="20GP">20GP - General Purpose</option>
+                                <option value="40GP">40GP - General Purpose</option>
+                                <option value="40HC">40HC - High Cube</option>
+                                <option value="20RF">20RF - Refrigerated Reefer</option>
+                                <option value="40RF">40RF - Refrigerated Reefer</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Capacity (MT)</label>
+                            <input type="number" id="cont-capacity" class="form-control" step="0.1" value="26.5" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Current Depot Port Location</label>
+                            <select id="container-location-select" class="form-select" required>
+                                <!-- Loaded dynamically -->
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" onclick="submitContainerForm()">Register Container</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Shipment Modal -->
+    <div class="modal fade" id="shipment-modal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="shipment-form-title">Book Shipment</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="shipment-id-input">
+                    <form id="shipment-form">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Booking Number</label>
+                                <input type="text" id="ship-booking-no" class="form-control" placeholder="BKNXXXXXXXX" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Invoicing Customer Account</label>
+                                <select id="ship-customer-select" class="form-select" required>
+                                    <!-- Loaded dynamically -->
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Origin Port (Loading)</label>
+                                <select id="ship-origin-select" class="form-select" required>
+                                    <!-- Loaded dynamically -->
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Destination Port (Discharge)</label>
+                                <select id="ship-dest-select" class="form-select" required>
+                                    <!-- Loaded dynamically -->
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-4">
+                                <label class="form-label small fw-bold">Cargo Type</label>
+                                <select id="ship-cargo-type" class="form-select" required>
+                                    <option value="General">General Dry Cargo</option>
+                                    <option value="Liquid">Liquid Tanker</option>
+                                    <option value="Reefer">Reefer Container</option>
+                                    <option value="Hazardous">Hazardous Cargo</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small fw-bold">Weight (Metric Tons)</label>
+                                <input type="number" id="ship-weight" class="form-control" step="0.01" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small fw-bold">Assign ISO Container</label>
+                                <select id="ship-container-select" class="form-select">
+                                    <!-- Loaded dynamically -->
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Estimated Departure (ETD)</label>
+                                <input type="datetime-local" id="ship-etd" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Estimated Discharge (ETA)</label>
+                                <input type="datetime-local" id="ship-eta" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Vessel / Vessel Name</label>
+                                <input type="text" id="ship-vessel" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Voyage Status</label>
+                                <select id="ship-status" class="form-select" required>
+                                    <option value="Booked">Booked</option>
+                                    <option value="In Transit">In Transit</option>
+                                    <option value="At Port">At Port</option>
+                                    <option value="Customs Clearance">Customs Clearance</option>
+                                    <option value="Delivered">Delivered</option>
+                                    <option value="Delayed">Delayed</option>
+                                    <option value="Cancelled">Cancelled</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Freight Charges (USD)</label>
+                                <input type="number" id="ship-charges" class="form-control" step="0.01" required>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" onclick="submitShipmentForm()">Save Voyage Booking</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== EXTERNAL JS LIBRARIES ==================== -->
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Leaflet Map JS -->
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <!-- ShipOps Application JS Modules -->
+    <script src="/js/utils.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/dashboard.js"></script>
+    <script src="/js/tracking.js"></script>
+    <script src="/js/modules.js"></script>
+    <script src="/js/ai.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+# Python virtual environment
+.venv/
+venv/
+ENV/
+env/
+
+# Environment configurations containing PostgreSQL passwords
+.env
+
+# Python caching
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local databases
+*.db
+shipops.db
+
+# IDE and workspace configurations
+.idea/
+.vscode/
+.gemini/
+.DS_Store
